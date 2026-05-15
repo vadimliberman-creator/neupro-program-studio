@@ -1,0 +1,225 @@
+.schedule-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px 20px;
+  overflow-x: auto;
+}
+
+.schedule-header,
+.schedule-lane {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  align-items: center;
+  min-height: 36px;
+}
+
+.schedule-header {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  height: 38px;
+}
+
+.schedule-lane {
+  border-bottom: 1px dashed var(--border-soft);
+  position: relative;
+}
+
+.schedule-lane:last-of-type {
+  border-bottom: none;
+}
+
+.schedule-lane-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text);
+  padding-right: 16px;
+  white-space: nowrap;
+}
+
+.schedule-lane-color {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.schedule-lane-track {
+  position: relative;
+  height: 36px;
+  min-width: 600px;
+}
+
+/* ── Month axis ── */
+.month-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.month-tick-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--border-soft);
+}
+
+.month-tick-label {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.66rem;
+  color: var(--text-faint);
+  font-family: 'SF Mono', 'Consolas', monospace;
+  white-space: nowrap;
+}
+
+/* ── Today marker ── */
+.today-marker {
+  position: absolute;
+  top: -4px;
+  bottom: 0;
+  z-index: 10;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.today-marker-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(91, 140, 255, 0.5);
+}
+
+.today-marker-label {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--bg-panel);
+  padding: 1px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* ── Milestone bars ── */
+.milestone-bar {
+  position: absolute;
+  top: 6px;
+  height: 22px;
+  background: var(--lane-color, #5b8cff);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 7px;
+  cursor: default;
+  overflow: hidden;
+  font-size: 0.72rem;
+  color: #08080f;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.milestone-bar:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+  z-index: 5;
+}
+
+.milestone-progress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgba(0, 0, 0, 0.32);
+  border-radius: 5px 0 0 5px;
+  z-index: 0;
+}
+
+.milestone-status-icon,
+.milestone-label {
+  position: relative;
+  z-index: 1;
+}
+
+.milestone-status-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.milestone-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.7rem;
+}
+
+/* status accents */
+.ms-done {
+  background: var(--accent-2) !important;
+  opacity: 0.92;
+}
+
+.ms-not_started {
+  background: transparent !important;
+  border: 1px dashed var(--lane-color, #5b8cff);
+  color: var(--lane-color, #5b8cff) !important;
+  opacity: 0.6;
+}
+
+.ms-not_started .milestone-progress {
+  display: none;
+}
+
+.ms-at_risk {
+  background: var(--lane-color, #5b8cff) !important;
+  outline: 2px solid var(--warn);
+  outline-offset: -2px;
+}
+
+.ms-blocked {
+  background: var(--danger) !important;
+  color: #fff !important;
+}
+
+/* ── Legend ── */
+.schedule-legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 18px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-top: 14px;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-warn { color: var(--warn); }
+.legend-block { color: var(--danger); }
+.legend-pending { color: var(--text-faint); }

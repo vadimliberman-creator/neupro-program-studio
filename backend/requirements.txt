@@ -1,0 +1,27 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-multipart==0.0.20
+
+# Persistence
+SQLAlchemy==2.0.36
+
+# AI / Claude
+anthropic==0.42.0
+
+# PDF reporting (reportlab is pure-Python — no GTK system deps required on Windows)
+reportlab==4.2.5
+markdown==3.7
+
+# Real ML pipeline
+onnx==1.17.0
+onnxruntime==1.20.1
+numpy==2.2.1
+pillow==11.1.0
+
+# Optional: only needed to export ResNet-18 from torchvision.
+# The demo runs fine without these (MobileNetV2 ships pre-exported as ONNX).
+torch==2.5.1
+torchvision==0.20.1

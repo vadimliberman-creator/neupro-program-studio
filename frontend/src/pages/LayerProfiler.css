@@ -1,0 +1,189 @@
+.profiler-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.profiler-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.profiler-control select {
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.profiler-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.profiler-checkbox input {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ── FP32 / INT8 toggle ── */
+.precision-toggle {
+  display: inline-flex;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.precision-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.precision-btn:hover {
+  color: var(--text);
+}
+
+.precision-active {
+  background: var(--accent) !important;
+  color: #08080f !important;
+}
+
+.profiler-legend {
+  display: flex;
+  align-items: center;
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.bound-pill {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #08080f;
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card-hint {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--text-faint);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.profiler-count {
+  margin-left: auto;
+  font-size: 0.74rem;
+  color: var(--text-faint);
+}
+
+/* ── Layer table ── */
+.layer-table-wrap {
+  max-height: 560px;
+  overflow-y: auto;
+  border-radius: 14px;
+}
+
+.layer-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.layer-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-elev);
+  color: var(--text-dim);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  z-index: 1;
+}
+
+.layer-table th.num,
+.layer-table td.num {
+  text-align: right;
+}
+
+.layer-table tbody td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.layer-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.layer-table td.dim {
+  color: var(--text-faint);
+}
+
+.layer-table td.strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.layer-table td.mono {
+  font-family: 'SF Mono', 'Consolas', monospace;
+  font-size: 0.74rem;
+}
+
+.layer-name {
+  color: var(--text-dim);
+  font-family: 'SF Mono', 'Consolas', monospace;
+  font-size: 0.74rem;
+}
+
+.op-pill {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #08080f;
+  padding: 2px 8px;
+  border-radius: 20px;
+}

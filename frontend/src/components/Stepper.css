@@ -1,0 +1,85 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.stepper-step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.stepper-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  font-weight: 800;
+  font-size: 0.7rem;
+}
+
+.stepper-line {
+  flex: 1;
+  min-width: 14px;
+  height: 2px;
+  background: var(--border);
+  border-radius: 1px;
+}
+
+.stepper-line-done {
+  background: var(--accent-2);
+}
+
+/* states */
+.stepper-pending {
+  color: var(--text-faint);
+}
+.stepper-pending .stepper-icon {
+  background: var(--bg-elev);
+  color: var(--text-faint);
+}
+
+.stepper-active {
+  color: var(--accent);
+}
+.stepper-active .stepper-icon {
+  background: rgba(91, 140, 255, 0.16);
+  color: var(--accent);
+}
+
+.stepper-done {
+  color: var(--accent-2);
+}
+.stepper-done .stepper-icon {
+  background: rgba(61, 220, 151, 0.16);
+  color: var(--accent-2);
+}
+
+.stepper-error {
+  color: var(--danger);
+}
+.stepper-error .stepper-icon {
+  background: rgba(239, 94, 123, 0.16);
+  color: var(--danger);
+}
+
+.stepper-spin {
+  animation: stepper-spin 0.9s linear infinite;
+}
+
+@keyframes stepper-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

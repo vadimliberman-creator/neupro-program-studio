@@ -1,0 +1,105 @@
+{
+  "program": {
+    "name": "NeuPro-X r2 — Tape-out to Customer RTL Drop",
+    "target_date": "2026-10-31"
+  },
+  "disciplines": [
+    { "key": "rtl",         "name": "RTL / VLSI",         "color": "#5b8cff", "sort_order": 1 },
+    { "key": "verification","name": "Verification",       "color": "#c084fc", "sort_order": 2 },
+    { "key": "firmware",    "name": "Firmware",           "color": "#f0a83c", "sort_order": 3 },
+    { "key": "compiler",    "name": "Graph Compiler",     "color": "#3ddc97", "sort_order": 4 },
+    { "key": "sdk",         "name": "SDK / Toolchain",    "color": "#ec4899", "sort_order": 5 },
+    { "key": "customer",    "name": "Customer Enablement","color": "#06b6d4", "sort_order": 6 },
+    { "key": "modelzoo",    "name": "Model Zoo",          "color": "#fbbf24", "sort_order": 7 }
+  ],
+  "milestones": [
+    { "tag": "rtl-1",   "discipline": "rtl",          "name": "Microarchitecture spec freeze",            "start": "2025-09-01", "end": "2025-10-31", "status": "done",        "percent_complete": 100, "owner": "A. Chen" },
+    { "tag": "rtl-2",   "discipline": "rtl",          "name": "MAC array RTL implementation",             "start": "2025-11-01", "end": "2026-01-15", "status": "done",        "percent_complete": 100, "owner": "A. Chen" },
+    { "tag": "rtl-3",   "discipline": "rtl",          "name": "Memory controller + DMA RTL",              "start": "2026-01-16", "end": "2026-03-31", "status": "done",        "percent_complete": 100, "owner": "M. Rivera" },
+    { "tag": "rtl-4",   "discipline": "rtl",          "name": "Top-level integration & timing closure",   "start": "2026-04-01", "end": "2026-06-15", "status": "in_progress", "percent_complete": 65,  "owner": "M. Rivera" },
+    { "tag": "rtl-5",   "discipline": "rtl",          "name": "DFT insertion + scan chain",               "start": "2026-06-16", "end": "2026-07-31", "status": "not_started", "percent_complete": 0,   "owner": "S. Park" },
+    { "tag": "rtl-6",   "discipline": "rtl",          "name": "Tape-out preparation",                     "start": "2026-08-01", "end": "2026-09-15", "status": "not_started", "percent_complete": 0,   "owner": "A. Chen" },
+
+    { "tag": "ver-1",   "discipline": "verification", "name": "UVM testbench framework",                  "start": "2025-10-01", "end": "2025-12-15", "status": "done",        "percent_complete": 100, "owner": "L. Goldberg" },
+    { "tag": "ver-2",   "discipline": "verification", "name": "Block-level coverage 90%",                 "start": "2025-12-16", "end": "2026-03-15", "status": "done",        "percent_complete": 100, "owner": "L. Goldberg" },
+    { "tag": "ver-3",   "discipline": "verification", "name": "Full-chip regression suite",               "start": "2026-03-01", "end": "2026-05-30", "status": "at_risk",     "percent_complete": 80,  "owner": "L. Goldberg", "notes": "Coverage gap on edge-case stalls — tracking risk #2" },
+    { "tag": "ver-4",   "discipline": "verification", "name": "Functional coverage closure",              "start": "2026-05-15", "end": "2026-07-31", "status": "in_progress", "percent_complete": 22,  "owner": "D. Mizrahi" },
+    { "tag": "ver-5",   "discipline": "verification", "name": "Sign-off regression",                      "start": "2026-07-01", "end": "2026-08-31", "status": "not_started", "percent_complete": 0,   "owner": "D. Mizrahi" },
+
+    { "tag": "fw-1",    "discipline": "firmware",     "name": "Boot ROM + driver bring-up",               "start": "2026-01-01", "end": "2026-03-15", "status": "done",        "percent_complete": 100, "owner": "Y. Cohen" },
+    { "tag": "fw-2",    "discipline": "firmware",     "name": "Power management firmware",                "start": "2026-03-01", "end": "2026-05-15", "status": "done",        "percent_complete": 100, "owner": "Y. Cohen" },
+    { "tag": "fw-3",    "discipline": "firmware",     "name": "Runtime scheduler + DMA firmware",         "start": "2026-05-01", "end": "2026-07-15", "status": "at_risk",     "percent_complete": 38,  "owner": "Y. Cohen", "notes": "Compiler interface still in flux — see risk #7" },
+    { "tag": "fw-4",    "discipline": "firmware",     "name": "Production firmware release",              "start": "2026-07-15", "end": "2026-09-15", "status": "not_started", "percent_complete": 0,   "owner": "Y. Cohen" },
+
+    { "tag": "cmp-1",   "discipline": "compiler",     "name": "ONNX front-end parser",                    "start": "2025-11-01", "end": "2026-02-28", "status": "done",        "percent_complete": 100, "owner": "R. Singh" },
+    { "tag": "cmp-2",   "discipline": "compiler",     "name": "Quantization + calibration flow",          "start": "2026-02-01", "end": "2026-04-30", "status": "done",        "percent_complete": 100, "owner": "R. Singh" },
+    { "tag": "cmp-3",   "discipline": "compiler",     "name": "Layer scheduler / tiling pass",            "start": "2026-04-01", "end": "2026-06-30", "status": "at_risk",     "percent_complete": 55,  "owner": "R. Singh", "notes": "Tile-size search heuristic underperforming on memory-bound layers" },
+    { "tag": "cmp-4",   "discipline": "compiler",     "name": "Memory planner + fusion optimizer",        "start": "2026-06-01", "end": "2026-08-15", "status": "not_started", "percent_complete": 0,   "owner": "T. Becker" },
+    { "tag": "cmp-5",   "discipline": "compiler",     "name": "Compiler v1.0 release",                    "start": "2026-08-01", "end": "2026-09-30", "status": "not_started", "percent_complete": 0,   "owner": "R. Singh" },
+
+    { "tag": "sdk-1",   "discipline": "sdk",          "name": "NeuPro Studio IDE skeleton",               "start": "2026-02-01", "end": "2026-04-30", "status": "done",        "percent_complete": 100, "owner": "N. Patel" },
+    { "tag": "sdk-2",   "discipline": "sdk",          "name": "Profiler + debugger integration",          "start": "2026-04-15", "end": "2026-06-30", "status": "in_progress", "percent_complete": 48,  "owner": "N. Patel" },
+    { "tag": "sdk-3",   "discipline": "sdk",          "name": "SDK beta drop to lead customer",           "start": "2026-06-15", "end": "2026-08-15", "status": "not_started", "percent_complete": 0,   "owner": "N. Patel" },
+    { "tag": "sdk-4",   "discipline": "sdk",          "name": "SDK v1.0 GA",                              "start": "2026-08-15", "end": "2026-10-15", "status": "not_started", "percent_complete": 0,   "owner": "N. Patel" },
+
+    { "tag": "cust-1",  "discipline": "customer",     "name": "Eval kit hardware build",                  "start": "2026-04-01", "end": "2026-05-31", "status": "in_progress", "percent_complete": 72,  "owner": "K. Larsen" },
+    { "tag": "cust-2",  "discipline": "customer",     "name": "Reference design + sample apps",           "start": "2026-05-15", "end": "2026-07-15", "status": "in_progress", "percent_complete": 18,  "owner": "K. Larsen" },
+    { "tag": "cust-3",  "discipline": "customer",     "name": "Lead customer training + integration",     "start": "2026-07-01", "end": "2026-09-15", "status": "not_started", "percent_complete": 0,   "owner": "K. Larsen" },
+    { "tag": "cust-4",  "discipline": "customer",     "name": "Lead customer RTL drop",                   "start": "2026-09-01", "end": "2026-10-31", "status": "not_started", "percent_complete": 0,   "owner": "K. Larsen" },
+
+    { "tag": "mz-1",    "discipline": "modelzoo",     "name": "Vision models bring-up (MobileNet, ResNet, YOLO)", "start": "2025-12-01", "end": "2026-03-31", "status": "done",        "percent_complete": 100, "owner": "E. Wang" },
+    { "tag": "mz-2",    "discipline": "modelzoo",     "name": "Audio + keyword-spotting models",          "start": "2026-03-15", "end": "2026-06-15", "status": "in_progress", "percent_complete": 58,  "owner": "E. Wang" },
+    { "tag": "mz-3",    "discipline": "modelzoo",     "name": "Transformer / LLM bring-up",               "start": "2026-06-01", "end": "2026-08-31", "status": "not_started", "percent_complete": 0,   "owner": "E. Wang" },
+    { "tag": "mz-4",    "discipline": "modelzoo",     "name": "Model Zoo v1.0 release",                   "start": "2026-08-15", "end": "2026-10-15", "status": "not_started", "percent_complete": 0,   "owner": "E. Wang" }
+  ],
+  "dependencies": [
+    { "from": "rtl-2", "to": "ver-2", "type": "FS", "lag": 0 },
+    { "from": "rtl-3", "to": "ver-3", "type": "FS", "lag": 0 },
+    { "from": "rtl-3", "to": "fw-1",  "type": "FS", "lag": 0 },
+    { "from": "rtl-4", "to": "fw-3",  "type": "FS", "lag": 0 },
+    { "from": "rtl-4", "to": "rtl-5", "type": "FS", "lag": 0 },
+    { "from": "rtl-5", "to": "rtl-6", "type": "FS", "lag": 0 },
+    { "from": "ver-5", "to": "fw-4",  "type": "FS", "lag": 0 },
+    { "from": "cmp-1", "to": "cmp-2", "type": "FS", "lag": 0 },
+    { "from": "cmp-2", "to": "cmp-3", "type": "FS", "lag": 0 },
+    { "from": "cmp-3", "to": "cmp-4", "type": "FS", "lag": 0 },
+    { "from": "cmp-3", "to": "fw-3",  "type": "SS", "lag": 14 },
+    { "from": "cmp-4", "to": "cmp-5", "type": "FS", "lag": 0 },
+    { "from": "cmp-5", "to": "fw-4",  "type": "FS", "lag": 0 },
+    { "from": "sdk-1", "to": "sdk-2", "type": "FS", "lag": 0 },
+    { "from": "sdk-2", "to": "sdk-3", "type": "FS", "lag": 0 },
+    { "from": "cmp-5", "to": "sdk-3", "type": "FS", "lag": 0 },
+    { "from": "sdk-3", "to": "sdk-4", "type": "FS", "lag": 0 },
+    { "from": "ver-5", "to": "sdk-4", "type": "FS", "lag": 0 },
+    { "from": "rtl-3", "to": "cust-1","type": "FS", "lag": 0 },
+    { "from": "sdk-2", "to": "cust-2","type": "SS", "lag": 0 },
+    { "from": "mz-2",  "to": "cust-2","type": "FS", "lag": 0 },
+    { "from": "sdk-3", "to": "cust-3","type": "FS", "lag": 0 },
+    { "from": "rtl-6", "to": "cust-4","type": "FS", "lag": 0 },
+    { "from": "sdk-4", "to": "cust-4","type": "FS", "lag": 0 },
+    { "from": "cmp-2", "to": "mz-2",  "type": "FS", "lag": 0 },
+    { "from": "cmp-3", "to": "mz-3",  "type": "FS", "lag": 0 },
+    { "from": "mz-3",  "to": "mz-4",  "type": "FS", "lag": 0 },
+    { "from": "sdk-3", "to": "mz-4",  "type": "FS", "lag": 0 }
+  ],
+  "risks": [
+    { "title": "Compiler tiling pass slipping vs schedule",                "discipline": "compiler",     "likelihood": 4, "impact": 4, "status": "mitigating", "owner": "R. Singh",   "mitigation": "Bringing in 2 more engineers from the deprecated CDNN1 maintenance team starting 2026-05-20." },
+    { "title": "Full-chip regression coverage gap on edge cases",          "discipline": "verification", "likelihood": 3, "impact": 4, "status": "open",       "owner": "L. Goldberg","mitigation": "Adding directed tests for the 4 uncovered FSM transitions; retargeted closure to 2026-06-15." },
+    { "title": "Eval kit BOM lead time risk (DDR controller IC)",           "discipline": "customer",     "likelihood": 3, "impact": 3, "status": "mitigating", "owner": "K. Larsen",  "mitigation": "Sourcing a second supplier — alternative qualified, awaiting allocation." },
+    { "title": "Audio model accuracy below target on noisy inputs",        "discipline": "modelzoo",     "likelihood": 2, "impact": 3, "status": "open",       "owner": "E. Wang",    "mitigation": "Investigating preprocessing pipeline; may need additional calibration data." },
+    { "title": "DRAM controller power above spec — preliminary measurement","discipline": "rtl",         "likelihood": 3, "impact": 4, "status": "mitigating", "owner": "M. Rivera",  "mitigation": "Power-gating the DDR PHY when idle; estimated 22% savings." },
+    { "title": "Lead customer needs additional ONNX op support (Reduce*)",  "discipline": "compiler",    "likelihood": 3, "impact": 3, "status": "open",       "owner": "T. Becker",  "mitigation": "Scoped — 2-week effort, scheduled into compiler v1.0 plan." },
+    { "title": "Firmware runtime scheduler depends on compiler interface — still in flux", "discipline": "firmware", "likelihood": 4, "impact": 3, "status": "open", "owner": "Y. Cohen", "mitigation": "Daily sync between compiler + firmware leads; interface freeze targeted 2026-05-30." },
+    { "title": "DFT scan-chain timing closure margin tight at SS corner",   "discipline": "rtl",         "likelihood": 2, "impact": 4, "status": "open",       "owner": "S. Park",    "mitigation": "Adding pipeline stage to longest path; awaiting impact analysis." },
+    { "title": "Transformer model bring-up may require new compiler features", "discipline": "modelzoo", "likelihood": 3, "impact": 3, "status": "open",       "owner": "E. Wang",    "mitigation": "Requirements scoping with compiler team — initial gap list under review." },
+    { "title": "Reference apps depend on SDK profiler — parallel-developed surface",   "discipline": "sdk", "likelihood": 2, "impact": 2, "status": "mitigating", "owner": "N. Patel", "mitigation": "Stub-mode profiler API published so customer team can start integration early." }
+  ],
+  "kpi_snapshots": [
+    { "snapshot_date": "2025-12-15", "schedule_variance_pct":  1.2, "milestones_on_track": 18, "milestones_at_risk": 1, "open_risks":  4, "high_severity_risks": 1, "verification_coverage_pct": 32.0, "customer_sat_score": 7.8 },
+    { "snapshot_date": "2026-01-31", "schedule_variance_pct":  1.5, "milestones_on_track": 19, "milestones_at_risk": 2, "open_risks":  6, "high_severity_risks": 1, "verification_coverage_pct": 48.0, "customer_sat_score": 7.9 },
+    { "snapshot_date": "2026-02-28", "schedule_variance_pct":  2.1, "milestones_on_track": 21, "milestones_at_risk": 2, "open_risks":  7, "high_severity_risks": 2, "verification_coverage_pct": 61.0, "customer_sat_score": 8.0 },
+    { "snapshot_date": "2026-03-31", "schedule_variance_pct":  3.4, "milestones_on_track": 22, "milestones_at_risk": 3, "open_risks":  8, "high_severity_risks": 2, "verification_coverage_pct": 72.0, "customer_sat_score": 7.9 },
+    { "snapshot_date": "2026-04-30", "schedule_variance_pct":  4.2, "milestones_on_track": 23, "milestones_at_risk": 3, "open_risks":  9, "high_severity_risks": 3, "verification_coverage_pct": 78.0, "customer_sat_score": 7.7 },
+    { "snapshot_date": "2026-05-15", "schedule_variance_pct":  4.8, "milestones_on_track": 23, "milestones_at_risk": 3, "open_risks": 10, "high_severity_risks": 3, "verification_coverage_pct": 81.0, "customer_sat_score": 7.7 }
+  ]
+}

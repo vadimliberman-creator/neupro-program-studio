@@ -1,0 +1,27 @@
+# Two-service shape for parity with a real deployment. Local `npm run dev` +
+# `uvicorn main:app` is the primary demo path; this is the "it's also containerized" option.
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: neupro_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    volumes:
+      - ./backend:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000
+
+  frontend:
+    build: ./frontend
+    container_name: neupro_frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: npm run dev -- --host 0.0.0.0

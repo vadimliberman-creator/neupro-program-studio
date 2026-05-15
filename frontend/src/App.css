@@ -1,0 +1,157 @@
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-base);
+}
+
+.app-main {
+  flex: 1;
+  margin-left: 248px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    margin-left: 0;
+    padding-top: 56px;
+  }
+}
+
+/* ── Shared page scaffolding ── */
+.page {
+  padding: 28px 36px 60px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.page-subtitle {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.page-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+/* ── Generic card ── */
+.card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+/* Shared KPI / metric grid used by both Deployment Lab and Program Cockpit. */
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+/* Shared section title, hint, error, and real/modeled tags. */
+.lab-section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+
+.lab-hint {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+}
+
+.lab-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: rgba(239, 94, 123, 0.1);
+  border: 1px solid rgba(239, 94, 123, 0.35);
+  border-radius: 10px;
+  color: #f4889e;
+  font-size: 0.82rem;
+}
+
+.tag-real {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(61, 220, 151, 0.14);
+  color: var(--ok);
+  vertical-align: middle;
+}
+
+.tag-modeled {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(240, 168, 60, 0.14);
+  color: var(--warn);
+  vertical-align: middle;
+}
+
+td.dim, .dim { color: var(--text-faint); }
+.num { text-align: right; }
+
+/* ── Placeholder (Phase 0) ── */
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  background: var(--bg-panel);
+  color: var(--text-faint);
+  gap: 8px;
+}
+
+.placeholder-icon {
+  opacity: 0.5;
+}
+
+.placeholder-phase {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}

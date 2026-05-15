@@ -1,0 +1,83 @@
+.quant-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(91, 140, 255, 0.06);
+  border: 1px solid rgba(91, 140, 255, 0.25);
+  color: var(--text-dim);
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-bottom: 16px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.quant-note svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.latency-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.latency-row {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-left: 3px solid var(--text-faint);
+}
+
+.latency-row-fp32 {
+  border-left-color: #6b7488;
+}
+
+.latency-row-int8 {
+  border-left-color: var(--accent-2);
+}
+
+.latency-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.latency-metric {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.latency-metric strong {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-right: 4px;
+}
+
+.latency-sub {
+  font-size: 0.74rem;
+  color: var(--text-faint);
+  font-family: 'SF Mono', 'Consolas', monospace;
+}
+
+.lab-hint code {
+  background: var(--bg-elev);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .latency-grid {
+    grid-template-columns: 1fr;
+  }
+}

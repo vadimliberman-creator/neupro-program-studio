@@ -1,0 +1,65 @@
+.metric-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  position: relative;
+  min-width: 0;
+}
+
+.metric-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.metric-card-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.metric-card-icon {
+  display: flex;
+  align-items: center;
+}
+
+.metric-card-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-top: 6px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  word-break: break-word;
+}
+
+.metric-card-sub {
+  font-size: 0.74rem;
+  color: var(--text-faint);
+  margin-top: 4px;
+}
+
+.metric-card-tag {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.metric-card-tag-real {
+  background: rgba(61, 220, 151, 0.14);
+  color: var(--ok);
+}
+
+.metric-card-tag-modeled {
+  background: rgba(240, 168, 60, 0.14);
+  color: var(--warn);
+}

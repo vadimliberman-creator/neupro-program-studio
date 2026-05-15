@@ -1,0 +1,34 @@
+{
+  "models": [
+    {
+      "id": "mobilenetv2",
+      "name": "MobileNetV2",
+      "family": "CNN",
+      "task": "ImageNet classification",
+      "input_shape": [
+        1,
+        3,
+        224,
+        224
+      ],
+      "description": "Canonical mobile/edge CNN. Heavy use of depthwise-separable convolutions \u2014 a good stress test for an NPU's MAC-array efficiency.",
+      "torchvision_ctor": "mobilenet_v2",
+      "onnx_available": true
+    },
+    {
+      "id": "resnet18",
+      "name": "ResNet-18",
+      "family": "CNN",
+      "task": "ImageNet classification",
+      "input_shape": [
+        1,
+        3,
+        224,
+        224
+      ],
+      "description": "Residual CNN with dense 3x3 convolutions. Maps well onto a systolic MAC array \u2014 contrasts nicely with MobileNetV2's depthwise layers.",
+      "torchvision_ctor": "resnet18",
+      "onnx_available": true
+    }
+  ]
+}
